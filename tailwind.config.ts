@@ -14,9 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Archivo Black'", "sans-serif"],
-        body: ["'Inter'", "sans-serif"],
-        script: ["'Caveat'", "cursive"],
+        display: ["'Libre Baskerville'", "Georgia", "serif"],
+        body: ["'DM Sans'", "Inter", "sans-serif"],
+        sans: ["'DM Sans'", "Inter", "sans-serif"],
+        rebel: ["'Rock Salt'", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -24,6 +25,17 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        cream: "#FEFAF1",
+        forest: {
+          DEFAULT: "#285334",
+          dark: "#1d3d28",
+          light: "#3a6b48",
+        },
+        sage: "#E3E8DB",
+        golden: {
+          DEFAULT: "#E5B02D",
+          dark: "#d1a028",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animClass } from "@/hooks/use-scroll-animation";
 
 const freebies = [
@@ -7,18 +6,21 @@ const freebies = [
     highlight: "Template",
     description:
       "Get our favorite 99 fill-in-the-blank hooks for captions, headlines, subject lines, ads, and sales pages to grab attention fast and stop the scroll.",
+    img: "https://picsum.photos/seed/yesmanfree1/600/400",
   },
   {
     title: "Brand Voice",
     highlight: "Checklist",
     description:
       "Discover 11 core messaging elements that drive authority and loyalty, and how to create a standout brand voice that's unmistakably you.",
+    img: "https://picsum.photos/seed/yesmanfree2/600/400",
   },
   {
     title: "YesMan-Approved",
     highlight: "AI Shortcuts",
     description:
       "Get 94+ AI prompts, tips and tools to spark creative inspiration, streamline your workflow and save you hours.",
+    img: "https://picsum.photos/seed/yesmanfree3/600/400",
   },
 ];
 
@@ -27,41 +29,50 @@ const FreebiesSection = () => {
   const { ref: cardsRef, visible: cardsVisible } = useScrollAnimation();
 
   return (
-    <section id="freebies" className="bg-background py-16 sm:py-20 md:py-28">
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-        <div ref={headRef} className={`text-center mb-10 sm:mb-12 ${animClass(headVisible, "up")}`}>
-          <h2 className="font-display text-3xl sm:text-4xl uppercase text-foreground mb-3 sm:mb-4">
+    <section id="freebies" className="bg-cream py-24 sm:py-28 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
+        <div ref={headRef} className={`text-center mb-14 sm:mb-16 ${animClass(headVisible, "up")}`}>
+          <p className="label-upper text-forest/35 mb-5">Free Resources</p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-forest mb-4">
             Freebies
           </h2>
-          <p className="text-muted-foreground font-body text-sm sm:text-base max-w-lg mx-auto">
+          <p className="text-forest/45 text-base max-w-lg mx-auto font-light">
             Grab these free resources and level up your marketing game.
           </p>
         </div>
 
-        <div ref={cardsRef} className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
+        <div ref={cardsRef} className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           {freebies.map((f, i) => (
             <div
               key={f.title}
-              className={`border-2 border-foreground p-6 sm:p-8 hover:bg-primary hover:text-primary-foreground hover:border-primary hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group cursor-pointer ${
-                animClass(cardsVisible, "up")
-              }`}
+              className={`group cursor-pointer ${animClass(cardsVisible, "up")}`}
               style={{ transitionDelay: `${i * 150}ms` }}
             >
-              <h3 className="font-display text-lg sm:text-xl uppercase">
+              {/* Image */}
+              <div className="overflow-hidden mb-5 rounded-3xl">
+                <img
+                  src={f.img}
+                  alt={f.title}
+                  className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              {/* Content */}
+              <h3 className="font-display text-lg sm:text-xl text-forest">
                 {f.title}{" "}
-                <span className="font-script text-xl sm:text-2xl text-primary group-hover:text-primary-foreground transition-colors">
+                <span className="text-serif-accent text-golden">
                   {f.highlight}
                 </span>
               </h3>
-              <p className="mt-3 font-body text-sm sm:text-base text-muted-foreground group-hover:text-primary-foreground/80 leading-relaxed transition-colors">
+              <p className="mt-3 text-forest/45 text-sm leading-relaxed font-light">
                 {f.description}
               </p>
-              <Button
-                variant="outline"
-                className="mt-5 sm:mt-6 border-2 border-foreground text-foreground group-hover:border-primary-foreground group-hover:text-primary-foreground font-display uppercase tracking-wider text-xs sm:text-sm"
+              <a
+                href="#"
+                className="inline-block mt-5 label-upper text-forest border-b border-forest pb-1 hover:text-golden hover:border-golden transition-colors duration-300"
+                style={{ fontSize: "10px" }}
               >
-                Get It Now
-              </Button>
+                Get It Free →
+              </a>
             </div>
           ))}
         </div>

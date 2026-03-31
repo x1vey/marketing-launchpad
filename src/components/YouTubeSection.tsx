@@ -1,67 +1,53 @@
 import { useScrollAnimation, animClass } from "@/hooks/use-scroll-animation";
-import { Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const episodes = [
-  { ep: "EP #291", title: "10 Easy Instagram Reels You Can Make In Minutes", url: "https://youtu.be/YjpyWJns1o0" },
-  { ep: "EP #270", title: "Start Copywriting Without A Portfolio", url: "https://youtu.be/KeoP9sTszqo" },
-  { ep: "EP #288", title: "16 Genius Ways to Use ChatGPT (That Don't Involve Writing)", url: "https://youtu.be/QviLSqo8B5Q" },
-  { ep: "EP #196", title: "EVERYTHING You Need To Know About Marketing In 10 Minutes", url: "https://www.youtube.com/watch?v=O9j9aLo9waY" },
-  { ep: "EP #267", title: "Copywriting Exercises For Beginners", url: "https://www.youtube.com/watch?v=861yIbeJJsE" },
-  { ep: "EP #185", title: "How To Build An Email List From Scratch", url: "https://www.youtube.com/watch?v=FScLm84UDQ4" },
+  { ep: "291", title: "10 Easy Instagram Reels You Can Make In Minutes", url: "https://youtu.be/YjpyWJns1o0" },
+  { ep: "270", title: "Start Copywriting Without A Portfolio", url: "https://youtu.be/KeoP9sTszqo" },
+  { ep: "288", title: "16 Genius Ways to Use ChatGPT", url: "https://youtu.be/QviLSqo8B5Q" },
+  { ep: "196", title: "EVERYTHING You Need To Know About Marketing In 10 Minutes", url: "https://www.youtube.com/watch?v=O9j9aLo9waY" },
+  { ep: "267", title: "Copywriting Exercises For Beginners", url: "https://www.youtube.com/watch?v=861yIbeJJsE" },
+  { ep: "185", title: "How To Build An Email List From Scratch", url: "https://www.youtube.com/watch?v=FScLm84UDQ4" },
 ];
 
 const YouTubeSection = () => {
   const { ref: headRef, visible: headVisible } = useScrollAnimation();
-  const { ref: gridRef, visible: gridVisible } = useScrollAnimation();
+  const { ref: listRef, visible: listVisible } = useScrollAnimation();
 
   return (
-    <section className="section-dark py-16 sm:py-20 md:py-28">
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-        <div ref={headRef} className={`text-center mb-10 sm:mb-12 ${animClass(headVisible, "up")}`}>
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl uppercase text-surface-dark-foreground">
-            Top Episodes
+    <section className="bg-sage py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
+        <div ref={headRef} className={`mb-12 ${animClass(headVisible, "up")}`}>
+          <p className="label-upper text-forest/35 mb-5">Watch</p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-forest">
+            Top <span className="text-serif-accent text-golden">Episodes</span>
           </h2>
         </div>
 
-        <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <div ref={listRef} className="divide-y divide-forest/8">
           {episodes.map((ep, i) => (
             <a
               key={ep.ep}
               href={ep.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group flex items-start gap-3 sm:gap-4 p-4 sm:p-5 border border-surface-dark-foreground/10 hover:border-primary/50 hover:bg-primary/5 hover:-translate-y-0.5 transition-all duration-300 ${
-                animClass(gridVisible, "up")
-              }`}
-              style={{ transitionDelay: `${i * 80}ms` }}
+              className={`group flex items-center justify-between py-5 sm:py-6 hover:pl-4 transition-all duration-400 ${animClass(listVisible, "up")}`}
+              style={{ transitionDelay: `${i * 60}ms` }}
             >
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary group-hover:text-primary-foreground transition-colors" />
-              </div>
-              <div>
-                <span className="font-display text-xs text-primary uppercase tracking-wider">
-                  {ep.ep}
-                </span>
-                <p className="mt-1 font-body text-xs sm:text-sm text-surface-dark-foreground/80 group-hover:text-surface-dark-foreground transition-colors leading-snug">
+              <div className="flex items-center gap-6">
+                <span className="label-upper text-forest/20 w-10 shrink-0" style={{ fontSize: "10px" }}>#{ep.ep}</span>
+                <span className="text-forest/55 group-hover:text-forest transition-colors font-light text-base">
                   {ep.title}
-                </p>
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0 ml-4">
+                <span className="hidden sm:block label-upper text-forest/20 group-hover:text-golden transition-colors" style={{ fontSize: "9px" }}>
+                  Watch
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-forest/15 group-hover:text-golden shrink-0 transition-colors" />
               </div>
             </a>
           ))}
-        </div>
-
-        {/* Scrolling WATCH ME ticker */}
-        <div className="mt-10 sm:mt-12 overflow-hidden">
-          <div className="flex animate-scroll-left whitespace-nowrap">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <span
-                key={i}
-                className="inline-block mx-6 text-primary/40 font-display text-xs sm:text-sm uppercase tracking-[0.3em]"
-              >
-                Watch Me •
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>

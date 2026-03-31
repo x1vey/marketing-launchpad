@@ -1,93 +1,85 @@
-import { Button } from "@/components/ui/button";
-import { useScrollAnimation, animClass } from "@/hooks/use-scroll-animation";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const pillars = [
-  {
-    title: "Monetize your message.",
-    description:
-      "Turn your big heart, bold ideas and gutsy goals into a lucrative business you love and a life you never want to escape.",
-  },
-  {
-    title: "Get paid to write.",
-    description:
-      "Master the marketing and messaging skills today's businesses need and today's audiences crave.",
-  },
-  {
-    title: "Build your personal brand.",
-    description:
-      "Create more trust, authority, and attention in an oversaturated, highly skeptical online world.",
-  },
+  { num: "01", title: "Monetize your message.", desc: "Turn your bold ideas and gutsy goals into a lucrative business you love.", icon: "✦" },
+  { num: "02", title: "Get paid to write.", desc: "Master the marketing and messaging skills today's businesses need.", icon: "◆" },
+  { num: "03", title: "Build your personal brand.", desc: "Create more trust, authority, and attention in an oversaturated world.", icon: "●" },
 ];
 
 const AboutSection = () => {
-  const { ref: topRef, visible: topVisible } = useScrollAnimation();
-  const { ref: pillarsRef, visible: pillarsVisible } = useScrollAnimation();
-  const { ref: bottomRef, visible: bottomVisible } = useScrollAnimation();
+  const { ref: topRef, visible: topVisible } = useScrollAnimation(0.2);
+  const { ref: pillarsRef, visible: pillarsVisible } = useScrollAnimation(0.2);
+  const { ref: bottomRef, visible: bottomVisible } = useScrollAnimation(0.2);
 
   return (
-    <section id="about" className="section-dark py-16 sm:py-20 md:py-28">
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Top intro */}
-        <div ref={topRef} className={animClass(topVisible, "up")}>
-          <p className="font-display uppercase text-xs sm:text-sm tracking-[0.2em] text-primary mb-3">
-            Who We Are
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl uppercase text-surface-dark-foreground leading-tight max-w-3xl">
-            YesMan Is Taking Back The Internet
+    <section id="about" className="bg-forest py-32 md:py-48 overflow-hidden relative border-t border-cream/5">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-10 relative z-10">
+
+        {/* Top Text Content - Offset */}
+        <div ref={topRef} className={`col-span-12 lg:col-span-8 lg:translate-x-12 transition-all duration-1000 ${topVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}>
+          <p className="label-upper text-golden/80 mb-8 tracking-widest">Who We Are</p>
+          <h2 className="font-display text-4xl sm:text-6xl text-cream leading-tight">
+            YesMan Is Taking Back<br />
+            <span className="text-highlight-rebel text-3xl sm:text-5xl lg:text-5xl ml-2 mb-4">The Internet</span>
           </h2>
-          <p className="mt-4 sm:mt-6 text-surface-dark-foreground/80 font-body text-base sm:text-lg max-w-2xl leading-relaxed">
-            We are the raddest, <em>baddest</em> crew of storytellers, messengers,
-            and business owners on the planet. Our mission? De-douchify the internet, redefine modern
-            marketing, and build an <em>empathy</em> empire.
+          <p className="mt-8 text-cream/60 text-xl leading-relaxed font-light max-w-2xl">
+            We are a crew of storytellers, messengers, and business owners on a mission —
+            redefine modern <span className="font-rebel text-base text-cream underline decoration-golden/50 underline-offset-4">marketing</span> and build an empathy empire.
           </p>
-          <Button
-            variant="outline"
-            className="mt-5 sm:mt-6 border-2 border-surface-dark-foreground text-surface-dark-foreground hover:bg-surface-dark-foreground hover:text-surface-dark font-display uppercase tracking-wider px-6 sm:px-8 py-5 sm:py-6 text-sm hover:scale-105 transition-transform"
-          >
-            Meet The Team
-          </Button>
+          <a href="#" className="inline-block mt-10 label-upper text-golden border-b-2 border-golden/30 pb-1 hover:border-golden hover:pr-4 transition-all duration-300 group" style={{ fontSize: "12px" }}>
+            Meet The Team <span className="group-hover:translate-x-2 inline-block transition-transform">→</span>
+          </a>
         </div>
 
-        {/* Pillars */}
-        <div ref={pillarsRef} className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 md:gap-8 mt-12 sm:mt-16">
-          {pillars.map((p, i) => (
-            <div
-              key={p.title}
-              className={`border-2 border-surface-dark-foreground/20 p-6 sm:p-8 hover:border-primary hover:bg-primary/10 hover:-translate-y-1 transition-all duration-500 ${
-                animClass(pillarsVisible, "up")
-              }`}
-              style={{ transitionDelay: `${i * 150}ms` }}
-            >
-              <h3 className="font-display text-lg sm:text-xl uppercase text-surface-dark-foreground">
-                {p.title}
-              </h3>
-              <p className="mt-3 text-surface-dark-foreground/70 font-body text-sm sm:text-base leading-relaxed">
-                {p.description}
-              </p>
+        {/* Pillars — Asymmetrical grid */}
+        <div ref={pillarsRef} className="col-span-12 mt-24">
+          <div className="grid sm:grid-cols-3 gap-0">
+            {pillars.map((p, i) => (
+              <div
+                key={p.num}
+                className={`p-12 sm:p-14 bg-[#1a3822]/90 border border-cream/5 hover:bg-[#1f4229] transition-all duration-700 group cursor-default shadow-sm hover:shadow-2xl relative rounded-[2rem]
+                           ${i === 1 ? 'sm:-translate-y-8 z-10 scale-105' : i === 0 ? 'sm:translate-x-4' : 'sm:-translate-x-4'}
+                           ${pillarsVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}
+                style={{ transitionDelay: `${i * 150}ms` }}
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="text-golden text-2xl font-rebel">{p.icon}</span>
+                  <span className="label-upper text-cream/30 text-xs">{p.num}</span>
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl text-cream leading-snug">
+                  {p.title}
+                </h3>
+                <p className="mt-5 text-cream/50 text-base leading-relaxed font-light">{p.desc}</p>
+                <div className="absolute inset-0 border-2 border-golden opacity-0 group-hover:opacity-10 transition-opacity pointer-events-none rounded-[2rem]" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div ref={bottomRef} className={`col-span-12 mt-32 text-center transition-all duration-1000 ${bottomVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+          <div className="relative inline-block">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl text-cream leading-[1.1]">
+              De-Douchify The Internet
+              <br />
+              <span className="text-serif-accent text-golden italic relative z-10">One Real Word At A Time</span>
+            </h2>
+            <div className="absolute -top-10 -right-20 pointer-events-none -rotate-12 hidden md:block">
+              <span className="font-rebel text-forest text-2xl bg-golden px-4 py-2 shadow-2xl">LOUDER!</span>
             </div>
-          ))}
-        </div>
-
-        {/* De-Douchify CTA */}
-        <div ref={bottomRef} className={`mt-16 sm:mt-20 text-center ${animClass(bottomVisible, "up")}`}>
-          <h2 className="font-display text-2xl sm:text-3xl md:text-5xl uppercase text-surface-dark-foreground leading-tight">
-            De-Douchify The Internet
-            <br />
-            <span className="text-script font-script text-3xl sm:text-4xl md:text-5xl text-secondary">One Real Word At A Time</span>
-          </h2>
-          <p className="mt-4 sm:mt-6 text-surface-dark-foreground/70 font-body text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            From side hustlers to full-time freedom seekers, business owners, marketers, digital
-            nomads, parents, and activists, YesMan spans all continents, cultures, industries, and
-            walks of life… But we all speak the same language: <em>empathy.</em>
+          </div>
+          <p className="mt-10 text-cream/60 text-lg max-w-2xl mx-auto leading-relaxed font-light">
+            From side hustlers to full-time freedom seekers — YesMan spans all continents,
+            cultures, and walks of life. We all speak the same language: <em className="text-cream/80 font-display">empathy.</em>
           </p>
-          <p className="mt-4 text-surface-dark-foreground/70 font-body text-base sm:text-lg max-w-2xl mx-auto">
-            If you want to defy the bro status quo and build a business with marketing that feels
-            good and <em>does</em> good, you're one of us.
-          </p>
-          <p className="mt-5 sm:mt-6 font-display text-lg sm:text-xl text-primary uppercase">
-            You've found your people.
+          <p className="mt-10 label-upper text-golden/40 uppercase animate-bounce-slow" style={{ fontSize: "11px", letterSpacing: "0.3em" }}>
+             You've found your people.
           </p>
         </div>
+      </div>
+      
+      {/* Very faint background typography mask */}
+      <div className="absolute bottom-[-10%] left-[-5%] text-cream/[0.02] font-display text-[20vw] leading-none pointer-events-none select-none italic whitespace-nowrap -rotate-[5deg]">
+        EMPATHY
       </div>
     </section>
   );

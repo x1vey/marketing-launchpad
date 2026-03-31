@@ -1,32 +1,30 @@
-import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animClass } from "@/hooks/use-scroll-animation";
-import yellowBg from "@/assets/yellow-bg.jpg";
+
+const BG = "https://picsum.photos/seed/yesmanhire/1920/1080";
 
 const HireSection = () => {
   const { ref, visible } = useScrollAnimation();
 
   return (
-    <section
-      id="hire"
-      className="relative py-16 sm:py-20 md:py-28 bg-cover bg-center"
-      style={{ backgroundImage: `url(${yellowBg})` }}
-      ref={ref}
-    >
-      <div className={`container max-w-4xl mx-auto px-4 sm:px-6 text-center ${animClass(visible, "up")}`}>
-        <h2 className="font-display text-2xl sm:text-3xl md:text-5xl uppercase text-highlight-foreground leading-tight">
+    <section id="hire" className="relative py-32 md:py-48 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${BG})` }} ref={ref}>
+      <div className="absolute inset-0 bg-forest/85" />
+      <div className={`relative max-w-4xl mx-auto px-6 sm:px-10 text-center ${animClass(visible, "up")}`}>
+        <p className="label-upper text-golden/60 mb-6">Work With Us</p>
+        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-cream leading-tight">
           Hire A YesMan-Trained
           <br />
-          <span className="font-script text-3xl sm:text-4xl md:text-6xl">Marketer</span>
+          <span className="text-serif-accent text-golden">Marketer</span>
         </h2>
-        <p className="mt-4 sm:mt-6 text-highlight-foreground/80 font-body text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-          Planning a launch? Need a messaging makeover? Want to level up your content strategy?
-          Post your job inside our private community of <strong>YesMan-trained copywriters, marketers,
-          and content strategists</strong> who actually give a sh*t about you, your customers
-          and your results.
+        <p className="mt-6 text-cream/50 text-base max-w-lg mx-auto leading-relaxed font-light">
+          Post your job inside our private community of copywriters, marketers,
+          and content strategists who actually care about your results.
         </p>
-        <Button className="mt-7 sm:mt-8 bg-surface-dark text-surface-dark-foreground hover:bg-surface-dark/80 font-display uppercase tracking-wider px-8 sm:px-10 py-5 sm:py-6 text-sm sm:text-base hover:scale-105 transition-transform">
+        <a
+          href="#"
+          className="btn-knock btn-knock-gold mt-12 inline-flex"
+        >
           Hire The Team
-        </Button>
+        </a>
       </div>
     </section>
   );

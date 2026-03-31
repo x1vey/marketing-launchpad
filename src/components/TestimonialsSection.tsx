@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const testimonials = [
@@ -37,7 +37,8 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   const [current, setCurrent] = useState(0);
-  const { ref, visible } = useScrollAnimation();
+  const { ref, visible } = useScrollAnimation(0.2);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   const next = () => setCurrent((p) => (p + 1) % testimonials.length);
   const prev = () => setCurrent((p) => (p - 1 + testimonials.length) % testimonials.length);
@@ -45,61 +46,94 @@ const TestimonialsSection = () => {
   const t = testimonials[current];
 
   return (
-    <section id="posse-love" className="section-dark py-20 md:py-28" ref={ref}>
-      <div className={`container max-w-4xl mx-auto px-6 text-center transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        <p className="font-display uppercase text-sm tracking-[0.2em] text-primary mb-3">
-          Posse Love
-        </p>
-        <h2 className="font-display text-3xl md:text-4xl uppercase text-surface-dark-foreground mb-12">
-          XOXO
-        </h2>
+    <section id="posse-love" className="bg-forest py-32 md:py-48 overflow-hidden relative" ref={ref}>
+      {/* Asymmetric Background Accents */}
+      <div className={`absolute top-0 right-0 w-1/3 h-full bg-golden/5 -skew-x-12 transform origin-top transition-transform duration-1000 ${visible ? 'translate-x-0' : 'translate-x-full'}`} />
+      <div className={`absolute bottom-[-100px] left-[-50px] font-rebel text-cream/[0.05] text-[15vw] leading-none -rotate-12 select-none`}>
+         XOXO
+      </div>
 
-        <div className="relative min-h-[250px] flex flex-col items-center justify-center">
-          <blockquote
-            key={current}
-            className="animate-fade-up"
-          >
-            <p className="text-xl md:text-2xl text-surface-dark-foreground/90 font-body italic leading-relaxed">
-              "{t.quote}"
-            </p>
-            <p className="mt-4 text-surface-dark-foreground/60 font-body text-base leading-relaxed max-w-2xl mx-auto">
-              {t.full}
-            </p>
-            <footer className="mt-6">
-              <span className="font-display text-lg text-primary uppercase">
-                {t.name}
-              </span>
-              <span className="ml-3 text-surface-dark-foreground/50 font-body text-sm">
-                {t.program}
-              </span>
-            </footer>
-          </blockquote>
+      <div className="max-w-5xl mx-auto px-6 sm:px-10 relative z-10">
+        <div className={`flex flex-col md:flex-row items-center md:items-start gap-12 lg:gap-20 transition-all duration-1000 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}>
+          
+          <div className="md:w-1/3">
+             <p className="label-upper text-golden mb-6 tracking-[0.3em]">
+               The Posse Love
+             </p>
+             
+             <div className="reveal-container overflow-hidden">
+               <h2 className={`font-display text-5xl md:text-7xl text-cream leading-none tracking-tighter transition-transform duration-1000 ${visible ? 'translate-y-0' : 'translate-y-full'}`}>
+                 Real
+               </h2>
+             </div>
+             <div className="reveal-container overflow-hidden pl-4 block -mt-2 -mb-2">
+               <h2 className={`text-golden font-rebel text-3xl md:text-5xl -rotate-3 transition-transform duration-1000 delay-150 ${visible ? 'translate-y-0' : 'translate-y-full'}`}>
+                 Souls.
+               </h2>
+             </div>
+             <div className="reveal-container overflow-hidden">
+               <h2 className={`font-display text-5xl md:text-7xl text-cream leading-none tracking-tighter transition-transform duration-1000 delay-300 ${visible ? 'translate-y-0' : 'translate-y-full'}`}>
+                 Real Results.
+               </h2>
+             </div>
+             <div className="mt-12 hidden md:block">
+                <Quote className="w-16 h-16 text-golden opacity-20" />
+             </div>
+          </div>
 
-          {/* Navigation */}
-          <div className="flex items-center justify-center gap-4 mt-10">
-            <button
-              onClick={prev}
-              className="w-10 h-10 border-2 border-surface-dark-foreground/30 text-surface-dark-foreground/60 hover:border-primary hover:text-primary flex items-center justify-center transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <div className="flex gap-2">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setCurrent(i)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    i === current ? "bg-primary w-6" : "bg-surface-dark-foreground/30"
-                  }`}
-                />
-              ))}
+          <div className="md:w-2/3 relative">
+            <div className={`relative bg-cream p-10 md:p-16 shadow-2xl rounded-[2rem] transition-all duration-1000 transform ${visible ? 'translate-x-0 rotate-1' : 'translate-x-32 rotate-3 hover:translate-x-0'}`}>
+               <blockquote key={current} className="animate-fade-up relative">
+                 <p className="text-xl md:text-3xl text-forest font-display italic leading-tight mb-8">
+                   "{t.quote}"
+                 </p>
+                 <p className="text-forest/60 text-lg font-light leading-relaxed mb-10 max-w-xl">
+                   {t.full}
+                 </p>
+                 <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-forest/10 pt-10">
+                   <div>
+                     <span className="font-rebel text-golden text-2xl uppercase tracking-widest block mb-1">
+                       {t.name}
+                     </span>
+                     <span className="text-forest/40 label-upper text-[10px]">
+                       {t.program}
+                     </span>
+                   </div>
+
+                   {/* Navigation */}
+                   <div className="flex items-center gap-4">
+                     <button
+                       onClick={prev}
+                       className="w-12 h-12 border border-forest/15 text-forest/40 hover:bg-forest hover:text-cream flex items-center justify-center transition-all duration-300"
+                     >
+                       <ChevronLeft className="w-5 h-5" />
+                     </button>
+                     <button
+                       onClick={next}
+                       className="w-12 h-12 border border-forest/15 text-forest/40 hover:bg-forest hover:text-cream flex items-center justify-center transition-all duration-300"
+                     >
+                       <ChevronRight className="w-5 h-5" />
+                     </button>
+                   </div>
+                 </footer>
+               </blockquote>
+
+               {/* Asymmetric indicator dots */}
+               <div className="absolute right-[-15px] top-1/2 -translate-y-1/2 flex flex-col gap-3">
+                 {testimonials.map((_, i) => (
+                   <button
+                     key={i}
+                     onClick={() => setCurrent(i)}
+                     className={`w-1.5 transition-all duration-500 rounded-full ${
+                       i === current ? "bg-golden h-8 shadow-[0_0_10px_rgba(229,176,45,0.5)]" : "bg-forest/10 h-1.5"
+                     }`}
+                   />
+                 ))}
+               </div>
             </div>
-            <button
-              onClick={next}
-              className="w-10 h-10 border-2 border-surface-dark-foreground/30 text-surface-dark-foreground/60 hover:border-primary hover:text-primary flex items-center justify-center transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
+
+            {/* Asymmetric offset block decorative */}
+            <div className={`absolute -bottom-6 -left-6 w-full h-full border border-golden/30 rounded-[2rem] -z-10 transition-transform duration-1000 ${visible ? 'translate-x-0 translate-y-0' : 'translate-x-[20px] translate-y-[-20px]'}`} />
           </div>
         </div>
       </div>

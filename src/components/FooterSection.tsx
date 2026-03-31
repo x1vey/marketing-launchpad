@@ -1,71 +1,65 @@
-const socialStats = [
-  { platform: "YouTube", count: "375k subscribers", url: "#" },
-  { platform: "Instagram", count: "208k followers", url: "#" },
-  { platform: "LinkedIn", count: "113k subscribers", url: "#" },
-];
-
 const FooterSection = () => {
   return (
-    <footer className="bg-surface-dark border-t border-surface-dark-foreground/10">
-      {/* Founder strip */}
-      <div className="py-10 sm:py-12 border-b border-surface-dark-foreground/10">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-8 text-center sm:text-left">
-          <div>
-            <p className="font-script text-xl sm:text-2xl text-secondary">Founded by</p>
-            <p className="font-display text-xl sm:text-2xl uppercase text-surface-dark-foreground">
-              John Doe
+    <footer className="bg-forest">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 md:py-24">
+        <div className="grid sm:grid-cols-4 gap-12 md:gap-16">
+          {/* Brand */}
+          <div className="sm:col-span-2">
+            <p className="font-display text-2xl text-cream" style={{ letterSpacing: "-0.02em" }}>
+              YesMan<span className="text-golden">,</span>
             </p>
-          </div>
-          <p className="text-surface-dark-foreground/60 font-body text-xs sm:text-sm max-w-md sm:text-right leading-relaxed">
-            Industry-leading copywriter, award-winning marketer and founder of
-            the YesMan. Crowned 2022 Marketer of the Year.
-          </p>
-        </div>
-      </div>
-
-      {/* Social stats */}
-      <div className="py-6 sm:py-8 border-b border-surface-dark-foreground/10">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-          {socialStats.map((s) => (
-            <a
-              key={s.platform}
-              href={s.url}
-              className="group text-center hover:-translate-y-0.5 transition-transform duration-200"
-            >
-              <p className="font-display text-xs sm:text-sm uppercase text-surface-dark-foreground/60 group-hover:text-primary transition-colors tracking-wider">
-                {s.platform}
-              </p>
-              <p className="font-body text-xs text-surface-dark-foreground/40 mt-1">
-                {s.count}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom bar */}
-      <div className="py-6 sm:py-8">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
-            <div className="font-display text-lg sm:text-xl uppercase text-surface-dark-foreground tracking-tight">
-              Yes<span className="text-primary">Man</span>
-            </div>
-
-            <div className="flex items-center gap-4 sm:gap-6">
-              {["Privacy", "Terms", "Contact"].map((link) => (
+            <p className="mt-4 text-cream/35 text-sm leading-relaxed font-light max-w-xs">
+              Industry-leading copywriter, award-winning marketer and founder of YesMan.
+              Crowned 2022 Marketer of the Year.
+            </p>
+            {/* Social Icons */}
+            <div className="flex gap-4 mt-6">
+              {["YT", "IG", "LI"].map((s) => (
                 <a
-                  key={link}
+                  key={s}
                   href="#"
-                  className="text-surface-dark-foreground/60 hover:text-primary font-body text-xs sm:text-sm transition-colors"
+                  className="w-9 h-9 border border-cream/15 flex items-center justify-center text-cream/30 hover:text-golden hover:border-golden transition-all duration-300"
                 >
-                  {link}
+                  <span className="text-[9px] font-semibold tracking-wider" style={{ fontFamily: "'DM Sans', sans-serif" }}>{s}</span>
                 </a>
               ))}
             </div>
+          </div>
 
-            <p className="text-surface-dark-foreground/40 font-body text-xs sm:text-sm">
-              © YesMan
-            </p>
+          {/* Links */}
+          <div className="flex flex-col gap-3.5">
+            <p className="label-upper text-cream/25 mb-2">Navigate</p>
+            {["About", "Programs", "Freebies", "Hire", "Blog"].map((link) => (
+              <a key={link} href="#" className="text-sm text-cream/40 hover:text-cream transition-colors font-light">
+                {link}
+              </a>
+            ))}
+          </div>
+
+          {/* Social */}
+          <div className="flex flex-col gap-3.5">
+            <p className="label-upper text-cream/25 mb-2">Follow</p>
+            {[
+              { name: "YouTube", count: "375k" },
+              { name: "Instagram", count: "208k" },
+              { name: "LinkedIn", count: "113k" },
+            ].map((s) => (
+              <a key={s.name} href="#" className="text-sm text-cream/40 hover:text-cream transition-colors flex items-center gap-3 font-light">
+                {s.name}
+                <span className="label-upper text-cream/20" style={{ fontSize: "9px" }}>{s.count}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-cream/20 text-xs">© YesMan {new Date().getFullYear()}. All rights reserved.</p>
+          <div className="flex gap-8">
+            {["Privacy", "Terms", "Contact"].map((link) => (
+              <a key={link} href="#" className="text-cream/20 hover:text-cream/50 transition-colors text-xs">
+                {link}
+              </a>
+            ))}
           </div>
         </div>
       </div>
